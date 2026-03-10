@@ -1,24 +1,25 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import RoadmapPage from "./pages/RoadmapPage";
+import LinkedInPage from "./pages/LinkedInPage";
+import SetupPage from "./pages/SetupPage";
+import ProjectPlanPage from "./pages/ProjectPlanPage";
+import PrototypePage from "./pages/PrototypePage";
+import LandingPage from "./pages/LandingPage";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/"          element={<Home />} />
+        <Route path="/roadmap"   element={<RoadmapPage />} />
+        <Route path="/linkedin"  element={<LinkedInPage />} />
+        <Route path="/setup"     element={<SetupPage />} />
+        <Route path="/proyecto"  element={<ProjectPlanPage />} />
+        <Route path="/prototipo" element={<PrototypePage />} />
+        <Route path="/landing"   element={<LandingPage />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
